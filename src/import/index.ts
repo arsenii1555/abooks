@@ -39,7 +39,7 @@ async function zipKind(buffer: ArrayBuffer): Promise<Kind | null> {
 }
 
 /** Визначає формат за розширенням, а якщо його немає — за вмістом */
-async function detectKind(file: File, buffer: ArrayBuffer): Promise<Kind | null> {
+async function detectKind(file: { name: string }, buffer: ArrayBuffer): Promise<Kind | null> {
   const name = file.name.toLowerCase()
   const ext = extensionOf(name)
   if (name.endsWith('.fb2.zip')) return 'fb2zip'
@@ -76,10 +76,22 @@ export async function importBookFile(file: File): Promise<Book> {
   if (await findByFileKey(key)) throw new ImportError(`«${file.name}» уже є у вашій бібліотеці.`)
 
   const buffer = await file.arrayBuffer()
-  const kind = await detectKind(file, buffer)
+  const { parsed, format } = await parseBookBuffer(file.name, buffer)
+  return addParsedBook(parsed, {
+    format,
+    source: 'file',
+    file: { name: file.name, type: file.type, size: file.size, data: buffer },
+  })
+}
+
+/** Розбирає вміст файлу книжки будь-якого підтримуваного формату */
+export async function parseBookBuffer(fileName: string, buffer: ArrayBuffer): Promise<{ parsed: ParsedBook; format: BookFormat }> {
+  const ext = extensionOf(fileName)
+  const kind = await detectKind({ name: fileName }, buffer)
   if (!kind) {
     throw new ImportError(ext ? `Формат .${ext} не підтримується. Підтримуються ${SUPPORTED}.` : `Невідомий формат файлу. Підтримуються ${SUPPORTED}.`)
   }
+  const file = { name: fileName }
 
   let parsed: ParsedBook
   switch (kind) {
@@ -108,10 +120,5 @@ export async function importBookFile(file: File): Promise<Book> {
     default:
       parsed = parseTxt(buffer, file.name)
   }
-
-  return addParsedBook(parsed, {
-    format: FORMAT[kind],
-    source: 'file',
-    file: { name: file.name, type: file.type, size: file.size, data: buffer },
-  })
+  return { parsed, format: FORMAT[kind] }
 }

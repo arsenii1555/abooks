@@ -21,10 +21,12 @@ interface AddOptions {
   catalogId?: string
   file?: { name: string; type: string; size: number; data: ArrayBuffer }
   extra?: Partial<Book>
+  /** Відомий id (при відновленні з резервної копії) */
+  id?: string
 }
 
 export async function addParsedBook(parsed: ParsedBook, opts: AddOptions): Promise<Book> {
-  const id = uid()
+  const id = opts.id ?? uid()
   // Колір рахуємо до транзакції: всередині транзакції Dexie не можна чекати на «чужі» операції
   const coverColor = parsed.cover ? await averageColor(parsed.cover) : undefined
 

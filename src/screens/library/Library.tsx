@@ -63,7 +63,8 @@ export function Library({ active }: { active: boolean }) {
   const openReader = useUI((s) => s.openReader)
   const openCatalog = useUI((s) => s.openCatalog)
   const actions = useBookActions()
-  const [addOpen, setAddOpen] = useState(false)
+  const addOpen = useUI((s) => s.addBookOpen)
+  const setAddOpen = useUI((s) => s.setAddBookOpen)
   const [importing, setImporting] = useState<string | null>(null)
   const fileInput = useRef<HTMLInputElement>(null)
 

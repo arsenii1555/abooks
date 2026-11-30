@@ -26,6 +26,7 @@ import {
   type ReaderEngine,
   type SelectionInfo,
 } from './engine'
+import { ReadingTracker } from '../stats/tracker'
 import { ScanStage } from './ScanStage'
 import { ScrollEngine } from './scroll'
 import { blockTexts, comparePoints } from './textpoint'
@@ -86,6 +87,10 @@ export function Reader({ bookId, onClose }: { bookId: string; onClose: () => voi
   const selTimer = useRef(0)
   const markTimer = useRef(0)
   const closing = useRef(false)
+  /** Таймер читання для статистики */
+  const trackerRef = useRef<ReadingTracker | null>(null)
+  /** Обсяг книжки в символах (для PDF-сканів — умовно 1800 на сторінку) */
+  const totalCharsRef = useRef(0)
 
   const highlights = useLiveQuery(() => db.highlights.where('bookId').equals(bookId).toArray(), [bookId])
   const bookmarks = useLiveQuery(() => db.bookmarks.where('bookId').equals(bookId).toArray(), [bookId])
@@ -126,6 +131,10 @@ export function Reader({ bookId, onClose }: { bookId: string; onClose: () => voi
       setBook(b)
       setContent(c)
       setSource(new ChapterSource(bookId, c.chapterChars.length))
+      totalCharsRef.current = b.scanPages ? b.scanPages * 1800 : b.totalChars
+      const tracker = new ReadingTracker(bookId)
+      tracker.start()
+      trackerRef.current = tracker
       void db.books.update(bookId, { lastOpenedAt: Date.now(), ...(b.status === 'new' ? { status: 'reading' as const } : {}) })
     })()
     return () => {
@@ -134,6 +143,18 @@ export function Reader({ bookId, onClose }: { bookId: string; onClose: () => voi
   }, [bookId])
 
   useEffect(() => () => source?.destroy(), [source])
+  useEffect(() => () => trackerRef.current?.stop(), [])
+
+  /** Скільки прочитано з попереднього разу (лише гортання вперед, без великих стрибків змістом чи повзунком) */
+  const lastProgress = useRef<number | null>(null)
+  const countRead = (progress: number) => {
+    const prev = lastProgress.current
+    lastProgress.current = progress
+    trackerRef.current?.activity()
+    if (prev === null) return
+    const chars = (progress - prev) * totalCharsRef.current
+    if (chars > 0 && chars < 8000) trackerRef.current?.addChars(chars)
+  }
 
   /* ---------- Рушій сторінок ---------- */
 
@@ -157,6 +178,7 @@ export function Reader({ bookId, onClose }: { bookId: string; onClose: () => voi
     }
     const callbacks: EngineCallbacks = {
       onState: (s) => {
+        countRead(s.progress)
         pointRef.current = s.point
         progressRef.current = s.progress
         setState(s)
@@ -392,6 +414,7 @@ export function Reader({ bookId, onClose }: { bookId: string; onClose: () => voi
     setScanPage(p)
     const point = { chapter: p, block: 0, offset: 0 }
     const progress = pages > 1 ? p / (pages - 1) : 1
+    countRead(progress)
     pointRef.current = point
     progressRef.current = progress
     setState({ point, chapter: 0, progress, globalPage: p + 1, globalPages: pages, chapterTitle: book.title, minutesLeft: null })

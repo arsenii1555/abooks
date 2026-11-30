@@ -1,0 +1,122 @@
+/* ================= Бажані ================= */
+
+.wishes {
+  margin: 0 16px;
+  border-radius: var(--radius-card);
+  background: var(--bg-card);
+}
+
+.wish {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 12px 0 0;
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  transition: transform 0.25s var(--ease-ios);
+}
+
+.wish + .wish::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 44px;
+  right: 0;
+  border-top: 0.5px solid var(--separator);
+}
+
+/* Рядок, який перетягують: «піднімається» над іншими й не має анімації */
+.wish.is-dragging {
+  z-index: 2;
+  transition: none;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  scale: 1.02;
+}
+
+.wish.is-dragging::before {
+  display: none;
+}
+
+.wish__grip {
+  flex: none;
+  align-self: stretch;
+  width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--label-3);
+  touch-action: none;
+  cursor: grab;
+}
+
+.wish__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 14px 4px;
+  text-align: left;
+}
+
+.wish__title {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.wish__author {
+  font-size: 15px;
+  color: var(--label-2);
+}
+
+.wish__note {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--label-2);
+  font-style: italic;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.wish__priority {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--label-2);
+}
+
+.wish__priority i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--fill-2);
+}
+
+.wish__priority i.on {
+  background: var(--accent);
+}
+
+.wish__priority i:last-of-type {
+  margin-right: 4px;
+}
+
+.wish__find {
+  flex: none;
+}
+
+.wish__find .spinner {
+  width: 14px;
+  height: 14px;
+}
+
+.wish-note {
+  resize: vertical;
+  line-height: 1.4;
+}

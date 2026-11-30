@@ -43,6 +43,10 @@ interface UIState {
   installHintOpen: boolean
   setInstallHintOpen: (open: boolean) => void
 
+  /** Аркуш «Додати книжку» в бібліотеці */
+  addBookOpen: boolean
+  setAddBookOpen: (open: boolean) => void
+
   toasts: Toast[]
   toast: (text: string, kind?: Toast['kind']) => void
   dismissToast: (id: string) => void
@@ -74,6 +78,9 @@ export const useUI = create<UIState>()((set, get) => ({
 
   installHintOpen: false,
   setInstallHintOpen: (open) => set({ installHintOpen: open }),
+
+  addBookOpen: false,
+  setAddBookOpen: (open) => set(open ? { addBookOpen: true, tab: 'library', catalogOpen: false } : { addBookOpen: false }),
 
   toasts: [],
   toast: (text, kind = 'info') => {

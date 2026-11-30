@@ -65,6 +65,10 @@ export interface SettingsValues {
   libraryLang: string
   installHintDismissed: boolean
   reader: ReaderPrefs
+  /** Скільки хвилин читання потрібно, щоб день зарахувався */
+  dayThresholdMinutes: number
+  /** Ціль на рік — кількість книжок */
+  yearGoal: number
 }
 
 interface SettingsState extends SettingsValues {
@@ -84,6 +88,8 @@ export const useSettings = create<SettingsState>()(
       libraryLang: 'all',
       installHintDismissed: false,
       reader: DEFAULT_READER,
+      dayThresholdMinutes: 5,
+      yearGoal: 12,
       set: (patch) => set(patch),
       setReader: (patch) => set((s) => ({ reader: { ...s.reader, ...patch } })),
     }),

@@ -1,34 +1,359 @@
 /* ================= Профіль ================= */
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin: 4px 16px 0;
-}
-
-.stat {
-  padding: 14px 12px;
-  border-radius: var(--radius-card);
+.pcard {
+  margin: 0 16px 12px;
+  padding: 16px;
+  border-radius: 16px;
   background: var(--bg-card);
 }
 
-.stat__value {
-  font-size: 34px;
-  font-weight: 700;
-  line-height: 1.05;
-  font-variant-numeric: tabular-nums;
+.pcard__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
 }
 
-.stat__label {
-  margin-top: 4px;
+.pcard__title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.pcard__hint {
   font-size: 13px;
-  line-height: 1.25;
   color: var(--label-2);
 }
 
+.pcard__subtitle {
+  margin: 20px 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ---------- Ціль на рік ---------- */
+
+.goal {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.ring {
+  position: relative;
+  flex: none;
+}
+
+.ring circle {
+  fill: none;
+  stroke-width: 12;
+}
+
+.ring__track {
+  stroke: var(--fill-2);
+}
+
+.ring__bar {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.8s var(--ease-out);
+}
+
+.ring__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring__value {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ring__goal {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--label-2);
+}
+
+.goal__title {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.goal__sub {
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--label-2);
+  line-height: 1.3;
+}
+
+.goal__streak {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--label-2);
+}
+
+.goal__streak b {
+  color: var(--label);
+  font-size: 17px;
+}
+
+/* ---------- Сім кружечків тижня ---------- */
+
+.week {
+  display: flex;
+  justify-content: space-between;
+}
+
+.week__day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.week__dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--fill-2);
+  color: #fff;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.week__day.is-read .week__dot {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.week__day.is-today .week__dot {
+  box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 4px var(--accent);
+}
+
+.week__day.is-future .week__dot {
+  border-style: dashed;
+  opacity: 0.5;
+}
+
+.week__label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--label-2);
+}
+
+.week__day.is-today .week__label {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ---------- Плитки з великими цифрами ---------- */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.tile {
+  padding: 12px 10px;
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+[data-theme='dark'] .tile {
+  background: var(--bg-elevated-2);
+}
+
+.tile__value {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tile__unit {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--label-2);
+}
+
+.tile__label {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--label-2);
+}
+
+/* ---------- Стовпчиковий графік ---------- */
+
+.chart__tip {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 24px;
+}
+
+.chart__tip-value {
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart__tip-label {
+  font-size: 13px;
+  color: var(--label-2);
+}
+
+.chart__plot {
+  position: relative;
+}
+
+.chart__grid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed var(--separator);
+}
+
+.chart__grid span {
+  position: absolute;
+  right: 0;
+  top: -16px;
+  font-size: 11px;
+  color: var(--label-3);
+}
+
+.chart__base {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-top: 1px solid var(--separator);
+}
+
+.chart__slot {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.chart__bar {
+  position: absolute;
+  bottom: 0;
+  border-radius: 4px 4px 0 0;
+  background: color-mix(in srgb, var(--accent) 55%, transparent);
+  transition:
+    height 0.5s var(--ease-out),
+    background-color 0.2s;
+}
+
+.chart__slot.is-active .chart__bar {
+  background: var(--accent);
+}
+
+.chart__slot.is-future .chart__bar {
+  opacity: 0.35;
+}
+
+.chart__labels {
+  position: relative;
+  height: 20px;
+  margin-top: 4px;
+}
+
+.chart__labels span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: var(--label-2);
+}
+
+/* ---------- Трофеї ---------- */
+
+.trophies {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 4px 16px 12px;
+  scrollbar-width: none;
+}
+
+.trophies::-webkit-scrollbar {
+  display: none;
+}
+
+.trophy {
+  flex: none;
+  width: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.trophy .cover {
+  width: 100%;
+}
+
+.trophy__date {
+  font-size: 12px;
+  color: var(--label-2);
+}
+
+/* ---------- Налаштування ---------- */
+
 .group--padded {
-  padding: 10px;
+  padding: 12px;
+}
+
+.setting-label {
+  margin: 0 4px 8px;
+  font-size: 15px;
+}
+
+.stepper {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--fill);
+}
+
+.stepper button {
+  width: 36px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  color: var(--label);
+}
+
+.stepper button:active:not(:disabled) {
+  background: var(--fill-2);
+}
+
+.stepper__value {
+  min-width: 48px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .version {
