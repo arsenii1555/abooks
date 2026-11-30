@@ -41,6 +41,7 @@ export async function addParsedBook(parsed: ParsedBook, opts: AddOptions): Promi
     fileKey: opts.file ? makeFileKey(opts.file) : undefined,
     year: parsed.year,
     description: parsed.description,
+    translator: parsed.translator,
     cover: parsed.cover,
     coverColor,
     totalChars: parsed.totalChars,

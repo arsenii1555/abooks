@@ -38,6 +38,7 @@ export interface ParsedBook {
   totalChars: number
   /** Лише для PDF-сканів */
   scanPages?: number
+  translator?: string
 }
 
 /** Помилка з повідомленням, яке можна показати користувачу */

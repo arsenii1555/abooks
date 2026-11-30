@@ -9,6 +9,7 @@
  * Завдяки пласкій структурі точна позиція в тексті — це просто
  * (номер блоку, номер символу в блоці), і вона не залежить від шрифту чи розміру екрана.
  */
+import { isSceneBreak } from './headings'
 import type { Section } from './model'
 
 const SKIP = new Set([
@@ -251,6 +252,10 @@ export function extractSection(root: Element, opts: ExtractOptions = {}): Sectio
     const r = serializeInline(nodes, isPre)
     const hasImg = r.html.includes('<img')
     if (r.chars === 0 && !hasImg) return // порожні абзаци-«відступи» не потрібні
+    if (!hasImg && !HEADINGS[name] && r.chars <= 60 && isSceneBreak(r.text)) {
+      emit('<hr>', 0)
+      return
+    }
     if (r.chars === 0 && hasImg) {
       // Абзац лише з картинкою — це ілюстрація
       emit(`<figure>${r.html.replace(/ class="inline"/g, '')}</figure>`, 0)

@@ -314,6 +314,22 @@
   text-align: center;
 }
 
+/* Титул книжки без обкладинки-сторінки (DOCX, HTML): назва й автор, як у друкованому виданні */
+.rd-text p.front-title {
+  margin: calc(var(--page-h, 600px) * 0.16) 0 0.5em;
+  font-size: 1.6em;
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+  break-after: avoid;
+}
+
+.rd-text p.front-author {
+  margin-bottom: 2.2em;
+  font-size: 1.05em;
+  opacity: 0.75;
+}
+
 .rd-text .right {
   text-align: right;
 }

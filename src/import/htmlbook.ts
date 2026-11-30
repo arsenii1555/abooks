@@ -4,8 +4,9 @@
  */
 import { chooseLanguage } from '../lib/language'
 import { assembleChapters, splitByHeadings } from './assemble'
+import { headingKind, looksLikePersonName, translatorFrom } from './headings'
 import { extractSection } from './html'
-import type { ParsedBook } from './model'
+import type { ParsedBook, Section } from './model'
 import { titleFromFileName } from './txt'
 
 export function dataUrlToBlob(src: string): Blob | null {
@@ -50,6 +51,7 @@ export function bookFromHtml(htmlText: string, meta: HtmlMeta): ParsedBook {
     if (firstImageBlock === null && b.startsWith('<figure>')) firstImageBlock = i
   })
 
+  const translator = promoteHeadings(section, meta.title)
   const { sections, toc } = splitByHeadings(section)
   const fromName = titleFromFileName(meta.fileName)
   const title =
@@ -79,8 +81,66 @@ export function bookFromHtml(htmlText: string, meta: HtmlMeta): ParsedBook {
     author,
     language: chooseLanguage(meta.lang || doc.documentElement.getAttribute('lang'), sample),
     description: meta.description,
+    translator,
     cover,
     images,
     ...assembled,
   }
+}
+
+const plainText = (html: string) =>
+  html
+    .replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .trim()
+
+/**
+ * Документ без стилів заголовків (типово для DOCX з бібліотек): абзаци «Частина перша»,
+ * «ІV», «Розділ 3» перетворюємо на справжні заголовки — з них будуються розділи і зміст.
+ * Короткі титульні рядки на початку (назва, автор, «Роман», епіграф) — по центру;
+ * якщо перший рядок — назва книжки, він стає великою назвою, а ім'я під ним — автором.
+ * Повертає перекладача, якщо на титулі є рядок «(Переклад …)».
+ */
+function promoteHeadings(section: Section, bookTitle?: string): string | undefined {
+  const blocks = section.blocks
+  const hasRealHeadings = blocks.some((b) => /^<h[1-3]/.test(b))
+  if (!hasRealHeadings) {
+    const kinds = blocks.map((b) => (/^<p[\s>]/.test(b) ? headingKind(plainText(b)) : null))
+    // Заголовків має бути кілька, інакше це, найімовірніше, звичайний текст
+    if (kinds.filter(Boolean).length >= 2) {
+      const hasParts = kinds.includes('part')
+      kinds.forEach((kind, i) => {
+        if (!kind) return
+        const inner = blocks[i].replace(/^<p[^>]*>/, '').replace(/<\/p>$/, '')
+        const tag = kind === 'part' || !hasParts ? 'h2' : 'h3'
+        blocks[i] = `<${tag}>${inner}</${tag}>`
+      })
+    }
+  }
+
+  let translator: string | undefined
+  const sameText = (a: string, b?: string) => !!b && a.toLocaleLowerCase('uk') === b.trim().toLocaleLowerCase('uk')
+  for (let i = 0; i < blocks.length && i < 16; i++) {
+    const b = blocks[i]
+    if (/^<h[1-3]/.test(b) || b.startsWith('<figure')) break
+    if (b === '<hr>' || !b.startsWith('<p')) continue
+    const text = plainText(b)
+    if (text.length > 80) break
+    translator ??= translatorFrom(text) ?? undefined
+    const role =
+      i === 0 && sameText(text, bookTitle)
+        ? 'front-title'
+        : i === 1 && blocks[0].includes('front-title') && looksLikePersonName(text)
+          ? 'front-author'
+          : ''
+    blocks[i] = addClass(b, /class="[^"]*center/.test(b) ? role : `center ${role}`.trim())
+  }
+  return translator
+}
+
+function addClass(block: string, cls: string): string {
+  if (!cls) return block
+  return /^<p class="/.test(block) ? block.replace(/^<p class="/, `<p class="${cls} `) : block.replace(/^<p>/, `<p class="${cls}">`)
 }

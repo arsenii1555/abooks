@@ -5,9 +5,13 @@
  */
 import { unzip, type Unzipped } from 'fflate'
 import { decodeMarkup } from './encoding'
+import { looksLikePersonName } from './headings'
 import { bookFromHtml } from './htmlbook'
 import { ImportError, type ParsedBook } from './model'
 import { byLocal, parseXml, textOf } from './xml'
+
+/** «Автори», які насправді є сайтом чи програмою */
+const NOT_A_PERSON = /^(ukrlib|chtyvo|litmir|flibusta|librusec|calibre|microsoft|word|admin|administrator|user|користувач|пользователь|unknown|автор|author)/i
 
 export async function parseDocx(buffer: ArrayBuffer, fileName: string): Promise<ParsedBook> {
   const { default: mammoth } = await import('mammoth/mammoth.browser.min.js')
@@ -37,6 +41,15 @@ export async function parseDocx(buffer: ArrayBuffer, fileName: string): Promise<
     }
   } catch {
     /* без метаданих — візьмемо назву з імені файлу */
+  }
+
+  // Сайти й програми часто записують себе «автором» (UkrLib, Microsoft Office…), а справжнього
+  // автора — у назву: «Татарська пустеля — Діно Будзаті». Розділяємо, якщо друга частина схожа на ім'я.
+  if (author && (NOT_A_PERSON.test(author) || !/\s/.test(author))) author = undefined
+  const split = title ? /^(.+?)\s+[—–-]\s+(.+)$/.exec(title) : null
+  if (split && !author && looksLikePersonName(split[2])) {
+    title = split[1].trim()
+    author = split[2].trim()
   }
   return bookFromHtml(`<body>${html}</body>`, { fileName, title, author, lang })
 }

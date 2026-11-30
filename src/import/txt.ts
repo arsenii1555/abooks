@@ -5,22 +5,9 @@
 import { detectLanguage } from '../lib/language'
 import { assembleChapters } from './assemble'
 import { decodeText } from './encoding'
+import { headingKind, isSceneBreak } from './headings'
 import { escapeHtml } from './html'
 import type { ParsedBook, RawTocEntry, Section } from './model'
-
-const HEADING_WORDS =
-  /^(розділ|глава|частина|часть|книга|том|пролог|епілог|эпилог|передмова|предисловие|вступ|введение|післямова|послесловие|chapter|part|book|prologue|epilogue|preface|introduction)(?=$|[\s.:,—–-])/i
-
-function isHeading(p: string): boolean {
-  if (p.length > 80) return false
-  if (HEADING_WORDS.test(p)) return true
-  // «IV», «IV.», «12», «12.» — номер розділу окремим рядком
-  return /^([IVXLCDM]{1,7}|\d{1,3})\.?$/.test(p)
-}
-
-function isSceneBreak(p: string): boolean {
-  return /^[\s*•·~_=#-]{3,}$/.test(p) && /[*•·~_=#-]/.test(p)
-}
 
 /** «Автор - Назва.txt» → { author, title } */
 export function titleFromFileName(fileName: string): { title: string; author: string } {
@@ -82,6 +69,8 @@ export function parseTxt(buffer: ArrayBuffer, fileName: string): ParsedBook {
 
   const sections: Section[] = []
   const rawToc: RawTocEntry[] = []
+  // Якщо є «частини», то розділи в змісті — на рівень глибше
+  const hasParts = paragraphs.some((p) => headingKind(p) === 'part')
   let cur: Section = { blocks: [], chars: [], anchors: new Map() }
   const pushSection = () => {
     if (cur.blocks.length) sections.push(cur)
@@ -93,10 +82,10 @@ export function parseTxt(buffer: ArrayBuffer, fileName: string): ParsedBook {
     if (isSceneBreak(p)) {
       cur.blocks.push('<hr>')
       cur.chars.push(0)
-    } else if (isHeading(p)) {
+    } else if (headingKind(p)) {
       pushSection()
       cur = { title: p, blocks: [], chars: [], anchors: new Map() }
-      rawToc.push({ title: p, level: 0, section: sections.length })
+      rawToc.push({ title: p, level: headingKind(p) === 'chapter' && hasParts ? 1 : 0, section: sections.length })
       cur.blocks.push(`<h2>${escapeHtml(p)}</h2>`)
       cur.chars.push(p.length)
     } else {
