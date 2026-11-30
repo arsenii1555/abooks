@@ -25,6 +25,8 @@ export interface Book {
   tags?: string[]
   originalLanguage?: string
   translator?: string
+  /** Приблизна кількість друкованих сторінок (з каталогу) */
+  pages?: number
   cover?: Blob
   /** Середній колір обкладинки — для легкого тонування карток */
   coverColor?: string

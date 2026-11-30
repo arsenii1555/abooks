@@ -8,22 +8,23 @@ import { db } from '../../db/db'
 import { requestPersistentStorage } from '../../db/storage'
 import type { Book } from '../../db/types'
 import { ImportError, importBookFile } from '../../import'
+import { CatalogShelf } from '../../catalog/CatalogShelf'
 import { AllBooks } from './AllBooks'
 import { useBookActions } from './BookActions'
 import { NowReading, Shelf } from './BookItems'
 import './library.css'
 
-function AddBookSheet({ open, onClose, onPickFile }: { open: boolean; onClose: () => void; onPickFile: () => void }) {
+function AddBookSheet({ open, onClose, onPickFile, onCatalog }: { open: boolean; onClose: () => void; onPickFile: () => void; onCatalog: () => void }) {
   return (
     <Sheet open={open} onClose={onClose} title="Додати книжку">
       <div className="group">
-        <button className="row row--icon" disabled>
+        <button className="row row--icon" onClick={onCatalog}>
           <span className="row__icon row__icon--catalog">
             <CloudDownload size={17} />
           </span>
           <span className="row__main">
             <span className="row__line">Каталог ABooks</span>
-            <span className="row__sub">Книжки, підготовлені для вас, — незабаром</span>
+            <span className="row__sub">Книжки, підготовлені для вас: обкладинка, опис і одна кнопка</span>
           </span>
         </button>
         <button className="row row--icon" onClick={onPickFile}>
@@ -40,14 +41,17 @@ function AddBookSheet({ open, onClose, onPickFile }: { open: boolean; onClose: (
   )
 }
 
-function EmptyLibrary({ onAdd }: { onAdd: () => void }) {
+function EmptyLibrary({ onAdd, onCatalog }: { onAdd: () => void; onCatalog: () => void }) {
   return (
     <div className="empty empty--library">
       <BookOpen className="empty__icon" size={64} strokeWidth={1.1} />
       <div className="empty__title">Бібліотека порожня</div>
-      <div className="empty__text">Додайте книжку з телефона — EPUB, FB2, DOCX, PDF або TXT. Згодом тут з'явиться й Каталог ABooks.</div>
-      <button className="pill" onClick={onAdd}>
-        <Plus size={20} /> Додати книжку
+      <div className="empty__text">Оберіть книжку в Каталозі ABooks або додайте свою — EPUB, FB2, DOCX, PDF чи TXT.</div>
+      <button className="pill" onClick={onCatalog}>
+        <CloudDownload size={20} /> Каталог ABooks
+      </button>
+      <button className="pill pill--secondary" onClick={onAdd}>
+        <Plus size={20} /> Свій файл
       </button>
     </div>
   )
@@ -57,6 +61,7 @@ function EmptyLibrary({ onAdd }: { onAdd: () => void }) {
 export function Library({ active }: { active: boolean }) {
   const books = useLiveQuery(() => db.books.toArray(), [])
   const openReader = useUI((s) => s.openReader)
+  const openCatalog = useUI((s) => s.openCatalog)
   const actions = useBookActions()
   const [addOpen, setAddOpen] = useState(false)
   const [importing, setImporting] = useState<string | null>(null)
@@ -115,11 +120,15 @@ export function Library({ active }: { active: boolean }) {
       )}
 
       {books === undefined ? null : books.length === 0 ? (
-        <EmptyLibrary onAdd={() => setAddOpen(true)} />
+        <>
+          <EmptyLibrary onAdd={() => setAddOpen(true)} onCatalog={openCatalog} />
+          <CatalogShelf />
+        </>
       ) : (
         <>
           {current && <NowReading book={current} {...handlers} />}
           <Shelf title="Нещодавно додані" books={recent} {...handlers} />
+          <CatalogShelf />
           <Shelf title="Прочитані" books={finished} {...handlers} />
           <AllBooks books={books} {...handlers} />
         </>
@@ -138,7 +147,15 @@ export function Library({ active }: { active: boolean }) {
           if (files.length) importFiles(files)
         }}
       />
-      <AddBookSheet open={addOpen} onClose={() => setAddOpen(false)} onPickFile={pickFile} />
+      <AddBookSheet
+        open={addOpen}
+        onClose={() => setAddOpen(false)}
+        onPickFile={pickFile}
+        onCatalog={() => {
+          setAddOpen(false)
+          openCatalog()
+        }}
+      />
       {actions.element}
     </Screen>
   )

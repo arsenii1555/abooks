@@ -278,7 +278,10 @@ export function Reader({ bookId, onClose }: { bookId: string; onClose: () => voi
     const root = rootRef.current
     const overlay = coverRef.current
     const origin = originRef.current
+    let finished = false
     const restore = () => {
+      if (finished) return
+      finished = true
       if (origin) origin.style.visibility = ''
       onClose()
     }
@@ -297,12 +300,16 @@ export function Reader({ bookId, onClose }: { bookId: string; onClose: () => voi
       const timing = { duration: 460, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' as const }
       overlay.animate([{ opacity: 0 }, { opacity: 1, offset: 0.55 }, { opacity: 1 }], timing)
       const anim = root.animate([{ transform: 'none' }, { transform: rectTransform(r) }], timing)
-      anim.onfinish = () => {
+      const done = () => {
         target.style.visibility = ''
         restore()
       }
+      anim.onfinish = done
+      // Запасний варіант: якщо подія кінця анімації не прийде (застосунок у фоні)
+      window.setTimeout(done, timing.duration + 200)
     } else {
       root.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(0.97)' }], { duration: 220, fill: 'forwards' }).onfinish = restore
+      window.setTimeout(restore, 420)
     }
   }
 

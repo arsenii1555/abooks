@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "books": [
+    {
+      "id": "abooks-posibnyk",
+      "title": "ABooks: як користуватися",
+      "author": "Команда ABooks",
+      "year": 2026,
+      "language": "uk",
+      "description": "Коротка книжка про те, як встановити ABooks на iPhone, додавати книжки, гортати сторінки, змінювати вигляд тексту, робити нотатки й закладки.",
+      "tags": [
+        "посібник",
+        "ABooks"
+      ],
+      "pages": 1,
+      "file": "books/abooks-posibnyk.epub",
+      "cover": "covers/abooks-posibnyk.jpg",
+      "addedAt": "2026-11-30",
+      "color": "#f88838"
+    }
+  ]
+}

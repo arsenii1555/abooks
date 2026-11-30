@@ -6,6 +6,12 @@ import { uid } from '../lib/id'
 
 export type Tab = 'library' | 'wishlist' | 'profile'
 
+/** Що показує картка книжки: запис каталогу або книжку з бібліотеки */
+export interface CardTarget {
+  kind: 'catalog' | 'book'
+  id: string
+}
+
 export interface Toast {
   id: string
   text: string
@@ -24,6 +30,16 @@ interface UIState {
   openReader: (bookId: string, origin?: HTMLElement | null) => void
   closeReader: () => void
 
+  /** Екран «Каталог ABooks» (відкривається поверх бібліотеки) */
+  catalogOpen: boolean
+  openCatalog: () => void
+  closeCatalog: () => void
+
+  /** Картка книжки */
+  card: CardTarget | null
+  openCard: (card: CardTarget) => void
+  closeCard: () => void
+
   installHintOpen: boolean
   setInstallHintOpen: (open: boolean) => void
 
@@ -36,9 +52,20 @@ export const useUI = create<UIState>()((set, get) => ({
   tab: 'library',
   scrollTopTick: 0,
   setTab: (tab) => {
-    if (get().tab === tab) set((s) => ({ scrollTopTick: s.scrollTopTick + 1 }))
+    const s = get()
+    // Повторне натискання на «Бібліотеку» з відкритим каталогом — назад до бібліотеки (як в iOS)
+    if (s.tab === tab && tab === 'library' && s.catalogOpen) set({ catalogOpen: false })
+    else if (s.tab === tab) set((st) => ({ scrollTopTick: st.scrollTopTick + 1 }))
     else set({ tab })
   },
+
+  catalogOpen: false,
+  openCatalog: () => set({ catalogOpen: true, tab: 'library' }),
+  closeCatalog: () => set({ catalogOpen: false }),
+
+  card: null,
+  openCard: (card) => set({ card }),
+  closeCard: () => set({ card: null }),
 
   readerBookId: null,
   readerOrigin: null,

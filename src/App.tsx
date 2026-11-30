@@ -1,4 +1,8 @@
+import { useEffect } from 'react'
 import { useApplyTheme } from './app/theme'
+import { BookCardSheet } from './catalog/BookCard'
+import { useCatalog } from './catalog/catalog'
+import { CatalogScreen } from './catalog/CatalogScreen'
 import { useUI } from './app/ui'
 import { InstallHint } from './components/InstallHint'
 import { TabBar } from './components/TabBar'
@@ -18,16 +22,24 @@ export default function App() {
   const tab = useUI((s) => s.tab)
   const readerBookId = useUI((s) => s.readerBookId)
   const closeReader = useUI((s) => s.closeReader)
+  const pushed = useUI((s) => s.catalogOpen && s.tab === 'library')
+
+  // Каталог: показуємо збережену копію і тихо оновлюємо з мережі
+  useEffect(() => {
+    void useCatalog.getState().init()
+  }, [])
 
   return (
     <>
-      <main className="tabs">
+      <main className="tabs" data-push={pushed ? 'on' : 'off'}>
         <Library active={tab === 'library'} />
         <Wishlist active={tab === 'wishlist'} />
         <Profile active={tab === 'profile'} />
+        <CatalogScreen />
       </main>
       <TabBar />
       {readerBookId && <Reader key={readerBookId} bookId={readerBookId} onClose={closeReader} />}
+      <BookCardSheet />
       <Toasts />
       <UpdatePrompt />
       <InstallHint />

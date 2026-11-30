@@ -1,4 +1,5 @@
-import { defineConfig } from 'vite'
+import { cpSync, existsSync } from 'node:fs'
+import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
@@ -6,6 +7,21 @@ import { VitePWA } from 'vite-plugin-pwa'
 // тому всі шляхи мають починатися з /<репозиторій>/. GitHub Actions передає цей шлях
 // у змінній BASE_PATH (див. .github/workflows/deploy.yml). Локально це просто "/".
 const base = process.env.BASE_PATH ?? '/'
+
+/**
+ * Каталог ABooks лежить у папці catalog/ у корені репозиторію.
+ * Під час розробки Vite і так віддає його за адресою /catalog/…, а при збірці — копіюємо в dist/.
+ */
+function copyCatalog(): Plugin {
+  return {
+    name: 'abooks-catalog',
+    apply: 'build',
+    closeBundle() {
+      if (!existsSync('catalog')) return
+      cpSync('catalog', 'dist/catalog', { recursive: true, filter: (src) => !src.endsWith('.md') })
+    },
+  }
+}
 
 export default defineConfig({
   base,
@@ -17,6 +33,7 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    copyCatalog(),
     VitePWA({
       // «prompt»: нова версія не перезавантажує сторінку сама (щоб не перервати читання),
       // а показує підказку «Оновити». Реєстрацію робимо самі в UpdatePrompt.tsx.
@@ -50,6 +67,14 @@ export default defineConfig({
         // Папку каталогу (етап 3) не кладемо в precache — книжки завантажуються окремо.
         globIgnores: ['catalog/**'],
         cleanupOutdatedCaches: true,
+        runtimeCaching: [
+          {
+            // Обкладинки каталогу: показуємо з кешу, щоб каталог гортався й без інтернету
+            urlPattern: ({ url }) => url.pathname.includes('/catalog/covers/'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'abooks-catalog-covers', expiration: { maxEntries: 1000 } },
+          },
+        ],
       },
     }),
   ],

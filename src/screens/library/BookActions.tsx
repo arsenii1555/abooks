@@ -2,7 +2,7 @@
  * Дії з книжкою (довге натискання / кнопка «…»): читати, змінити статус,
  * редагувати назву/автора/мову, видалити.
  */
-import { BookOpen, Check, Pencil, Trash2 } from 'lucide-react'
+import { BookOpen, Check, Info, Pencil, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { toast, useUI } from '../../app/ui'
 import { BookCover, forgetCover } from '../../components/BookCover'
@@ -95,6 +95,7 @@ function ConfirmDeleteSheet({ book, open, onClose }: { book: Book; open: boolean
 /** Хук повертає функцію відкриття меню і JSX, який треба відрендерити на екрані */
 export function useBookActions() {
   const openReader = useUI((s) => s.openReader)
+  const openCard = useUI((s) => s.openCard)
   const [menu, setMenu] = useState<{ book: Book; rect: DOMRect } | null>(null)
   const [edit, setEdit] = useState<{ book: Book; open: boolean } | null>(null)
   const [remove, setRemove] = useState<{ book: Book; open: boolean } | null>(null)
@@ -107,6 +108,7 @@ export function useBookActions() {
       icon: <BookOpen size={19} />,
       onSelect: () => openReader(book.id),
     },
+    { label: 'Про книжку', icon: <Info size={19} />, onSelect: () => openCard({ kind: 'book', id: book.id }) },
     ...STATUSES.map(
       (s, i): MenuItem => ({
         label: s.label,

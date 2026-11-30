@@ -1,5 +1,5 @@
 import { X } from 'lucide-react'
-import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 
 interface SheetProps {
@@ -13,13 +13,15 @@ interface SheetProps {
   dim?: boolean
   /** Додатковий клас панелі (напр. щоб зробити аркуш нижчим) */
   className?: string
+  /** Колір, яким ледь тонується фон аркуша (напр. колір обкладинки) */
+  tint?: string
 }
 
 /**
  * Нижній аркуш (bottom sheet) як в iOS: виїжджає знизу, має «ручку»,
  * його можна стягнути пальцем вниз або закрити тапом по затемненню.
  */
-export function Sheet({ open, onClose, title, children, closeButton = true, dim = true, className = '' }: SheetProps) {
+export function Sheet({ open, onClose, title, children, closeButton = true, dim = true, className = '', tint }: SheetProps) {
   const [mounted, setMounted] = useState(open)
   const [shown, setShown] = useState(false)
   const panel = useRef<HTMLDivElement>(null)
@@ -33,9 +35,12 @@ export function Sheet({ open, onClose, title, children, closeButton = true, dim 
       const f1 = requestAnimationFrame(() => {
         f2 = requestAnimationFrame(() => setShown(true))
       })
+      // Запасний варіант, якщо кадри анімації не малюються (застосунок у фоні)
+      const t = window.setTimeout(() => setShown(true), 120)
       return () => {
         cancelAnimationFrame(f1)
         cancelAnimationFrame(f2)
+        window.clearTimeout(t)
       }
     }
     setShown(false)
@@ -83,7 +88,7 @@ export function Sheet({ open, onClose, title, children, closeButton = true, dim 
   return createPortal(
     <div className={`sheet-root${shown ? ' is-shown' : ''}${dim ? '' : ' sheet-root--clear'}`}>
       <div className="sheet-backdrop" onClick={onClose} />
-      <div ref={panel} className={`sheet ${className}`} role="dialog" aria-modal="true" aria-label={title}>
+      <div ref={panel} className={`sheet ${className}${tint ? ' sheet--tinted' : ''}`} style={tint ? ({ '--tint': tint } as CSSProperties) : undefined} role="dialog" aria-modal="true" aria-label={title}>
         <div
           className="sheet__drag"
           onPointerDown={onPointerDown}

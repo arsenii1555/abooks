@@ -9,7 +9,9 @@
     "build": "tsc --noEmit -p tsconfig.json && vite build",
     "preview": "vite preview --host",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "icons": "node scripts/generate-icons.mjs"
+    "icons": "node scripts/generate-icons.mjs",
+    "catalog:check": "node scripts/validate-catalog.mjs",
+    "catalog:add": "node scripts/catalog-add.mjs"
   },
   "dependencies": {
     "@fontsource/literata": "^5.3.0",
