@@ -16,7 +16,7 @@ export interface ReadingTheme {
 }
 
 export const READING_THEMES: ReadingTheme[] = [
-  { id: 'light', name: 'Світла', bg: '#ffffff', text: '#1d1d1f', meta: 'rgba(60, 60, 67, 0.45)', font: 'literata', dark: false },
+  { id: 'light', name: 'Світла', bg: '#ffffff', text: '#1d1d1f', meta: 'rgba(60, 60, 67, 0.52)', font: 'literata', dark: false },
   { id: 'paper', name: 'Папір', bg: '#f8f3e8', text: '#2b2620', meta: 'rgba(84, 70, 48, 0.5)', font: 'pt-serif', dark: false },
   { id: 'sepia', name: 'Сепія', bg: '#f1e3c6', text: '#4a3824', meta: 'rgba(92, 68, 36, 0.55)', font: 'literata', dark: false },
   { id: 'calm', name: 'Спокійна', bg: '#dcdad4', text: '#34332f', meta: 'rgba(52, 51, 47, 0.5)', font: 'source-serif', dark: false },

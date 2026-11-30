@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { useApplyTheme } from './app/theme'
 import { BookCardSheet } from './catalog/BookCard'
 import { useCatalog } from './catalog/catalog'
@@ -8,10 +8,13 @@ import { InstallHint } from './components/InstallHint'
 import { TabBar } from './components/TabBar'
 import { Toasts } from './components/Toasts'
 import { UpdatePrompt } from './components/UpdatePrompt'
-import { Reader } from './reader/Reader'
 import { Library } from './screens/library/Library'
 import { Profile } from './screens/profile/Profile'
 import { Wishlist } from './screens/wishlist/Wishlist'
+
+// Читалка — найбільша частина коду; вантажимо її окремо, щоб бібліотека відкривалась швидше
+const loadReader = () => import('./reader/Reader')
+const Reader = lazy(() => loadReader().then((m) => ({ default: m.Reader })))
 
 /**
  * Каркас застосунку: три вкладки (усі змонтовані, щоб зберігалося прокручування),
@@ -27,6 +30,9 @@ export default function App() {
   // Каталог: показуємо збережену копію і тихо оновлюємо з мережі
   useEffect(() => {
     void useCatalog.getState().init()
+    // Наперед підвантажуємо читалку, коли застосунок уже показався
+    const t = window.setTimeout(() => void loadReader(), 1200)
+    return () => window.clearTimeout(t)
   }, [])
 
   return (
@@ -38,7 +44,9 @@ export default function App() {
         <CatalogScreen />
       </main>
       <TabBar />
-      {readerBookId && <Reader key={readerBookId} bookId={readerBookId} onClose={closeReader} />}
+      <Suspense fallback={null}>
+        {readerBookId && <Reader key={readerBookId} bookId={readerBookId} onClose={closeReader} />}
+      </Suspense>
       <BookCardSheet />
       <Toasts />
       <UpdatePrompt />

@@ -281,7 +281,7 @@ export function Wishlist({ active }: { active: boolean }) {
               </div>
             ))}
           </div>
-          <p className="group-footer">Тягніть за ручку ⋮⋮, щоб змінити порядок. Торкніться твору, щоб змінити чи видалити.</p>
+          <p className="group-footer">Тягніть за ручку ліворуч, щоб змінити порядок. Торкніться твору, щоб змінити чи видалити.</p>
         </>
       )}
 

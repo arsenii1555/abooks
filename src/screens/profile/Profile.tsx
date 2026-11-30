@@ -189,7 +189,7 @@ export function Profile({ active }: { active: boolean }) {
           <div className="goal__title">Ціль на {year}</div>
           <div className="goal__sub">
             {finishedThisYear >= yearGoal
-              ? 'Ціль досягнуто! 🎉'
+              ? 'Ціль досягнуто — вітаємо!'
               : `Ще ${yearGoal - finishedThisYear} ${plural(yearGoal - finishedThisYear, ['книжка', 'книжки', 'книжок'])} до цілі`}
           </div>
           <div className="goal__streak">

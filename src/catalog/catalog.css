@@ -7,13 +7,14 @@
   z-index: 8;
   background: var(--bg);
   transform: translateX(100%);
-  transition: transform 0.45s var(--ease-ios);
+  transition: transform 0.34s var(--ease-exit);
   box-shadow: -8px 0 30px rgba(0, 0, 0, 0.12);
   will-change: transform;
 }
 
 .push.is-open {
   transform: none;
+  transition: transform 0.5s var(--ease-ios);
 }
 
 /* Бібліотека під каталогом трохи зсувається вліво */
@@ -99,6 +100,8 @@
 
 /* Рядок книжки */
 .crow {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 150px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -336,9 +339,7 @@
 }
 
 .bcard__quote {
-  margin: 0 0 12px;
-  padding: 2px 0 2px 12px;
-  border-left: 3px solid;
+  margin: 0 0 14px;
 }
 
 .bcard__quote p {
@@ -364,7 +365,7 @@
   margin-bottom: 12px;
 }
 
-.section-head .section-title {
+.shelf .section-head .section-title {
   padding: 0;
   margin: 0;
 }
@@ -385,7 +386,7 @@
   height: 22px;
   border-radius: 11px;
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-contrast);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
 }
 

@@ -61,6 +61,20 @@ img {
   outline-offset: 2px;
 }
 
+::selection {
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+input,
+textarea {
+  caret-color: var(--accent);
+}
+
+html {
+  accent-color: var(--accent);
+  scrollbar-color: var(--fill-2) transparent;
+}
+
 /* Усе, що можна натиснути довго, не повинно виділятися і показувати меню iOS */
 .no-callout {
   -webkit-touch-callout: none;
@@ -202,7 +216,7 @@ button.row:active {
   height: 28px;
   border-radius: 7px;
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-contrast);
 }
 
 .row__main {
@@ -297,11 +311,52 @@ select.field {
   -webkit-appearance: none;
 }
 
+/*
+ * «Зменшення руху» в налаштуваннях iPhone: переміщення замінюються короткими згасаннями,
+ * а зміни стану (колір, прогрес, підтвердження дій) лишаються видимими.
+ */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+  :root .sheet,
+  :root .sheet-root.is-shown .sheet {
+    transform: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  :root .sheet-root.is-shown .sheet {
+    opacity: 1;
+  }
+  :root .push,
+  :root .push.is-open {
+    transform: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  :root .push.is-open {
+    opacity: 1;
+  }
+  :root .tabs[data-push='on'] > .screen.is-active,
+  :root .screen,
+  :root .screen.is-active {
+    transform: none;
+  }
+  :root .ctx-menu,
+  :root .ctx-root.is-shown .ctx-menu,
+  :root .ctx-root.is-shown .ctx-preview {
+    transform: none;
+  }
+  :root .toast,
+  :root .update-banner,
+  :root .hl-toolbar,
+  :root .theme-toggle__icon {
+    animation: fade-only 0.2s ease;
+  }
+  :root .large-title {
+    transform: none;
+  }
+}
+
+@keyframes fade-only {
+  from {
+    opacity: 0;
   }
 }

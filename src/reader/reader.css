@@ -814,7 +814,7 @@
   margin: 14px 4px 0;
   font-size: 12px;
   line-height: 1.4;
-  color: var(--label-3);
+  color: var(--label-2);
 }
 
 /* Тумблер iOS */
@@ -886,13 +886,6 @@
   align-items: stretch;
   gap: 8px;
   border-bottom: 0.5px solid var(--separator);
-}
-
-.nav__swatch {
-  flex: none;
-  width: 4px;
-  margin: 12px 0;
-  border-radius: 2px;
 }
 
 .nav__main,
@@ -996,8 +989,6 @@
 
 .note-sheet__quote {
   margin: 0;
-  padding: 4px 0 4px 14px;
-  border-left: 3px solid var(--accent);
   font-family: var(--font-serif);
   font-size: 15px;
   line-height: 1.45;

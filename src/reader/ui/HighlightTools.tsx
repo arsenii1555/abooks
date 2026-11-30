@@ -2,7 +2,7 @@
  * Плаваюча панель виділення (кольори, нотатка, копіювати) і редактор нотатки.
  */
 import { Copy, MessageSquareText, Trash2 } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { Sheet } from '../../components/Sheet'
 import { HIGHLIGHT_COLORS } from '../../db/annotations'
 import type { Highlight, HighlightColor } from '../../db/types'
@@ -72,7 +72,13 @@ export function NoteSheet({ highlight, open, onClose, onSave }: NoteProps) {
   return (
     <Sheet open={open} onClose={onClose} title="Нотатка">
       <div className="note-sheet">
-        {highlight && <blockquote className="note-sheet__quote">{highlight.text}</blockquote>}
+        {highlight && (
+          <blockquote className="note-sheet__quote">
+            <mark className="hl-mark" style={{ '--hl': HIGHLIGHT_COLORS.find((c) => c.id === highlight.color)?.swatch } as CSSProperties}>
+              {highlight.text}
+            </mark>
+          </blockquote>
+        )}
         <textarea
           className="note-sheet__input"
           value={text}

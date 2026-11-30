@@ -89,9 +89,9 @@ export class ScrollEngine extends BaseEngine implements ReaderEngine {
     this.starts = blockStarts(this.flow)
     const titles = this.book.chapterTitles
     this.prevBtn.hidden = index === 0
-    this.prevBtn.textContent = index > 0 ? `↑ ${titles[index - 1] || 'Попередній розділ'}` : ''
+    this.prevBtn.textContent = index > 0 ? `Попередній розділ: ${titles[index - 1] || index}` : ''
     const last = index === this.book.chapterChars.length - 1
-    this.nextBtn.textContent = last ? 'Кінець книжки' : `${titles[index + 1] || 'Наступний розділ'} ↓`
+    this.nextBtn.textContent = last ? 'Кінець книжки' : `Далі: ${titles[index + 1] || 'наступний розділ'}`
     this.head.textContent = titles[index] ?? ''
     this.paint()
     this.src.preload(index)

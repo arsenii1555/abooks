@@ -9,9 +9,9 @@
   --font-serif: 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif;
 
   /* Один стриманий акцентний колір — теплий помаранчевий */
-  --accent: #e8650f;
+  --accent: #c9500b;
   --accent-contrast: #ffffff;
-  --accent-soft: rgba(232, 101, 15, 0.12);
+  --accent-soft: rgba(201, 80, 11, 0.12);
 
   /* Фони (як системні групові фони iOS) */
   --bg: #ffffff;
@@ -23,7 +23,7 @@
 
   /* Текст */
   --label: #000000;
-  --label-2: rgba(60, 60, 67, 0.6);
+  --label-2: rgba(60, 60, 67, 0.74);
   --label-3: rgba(60, 60, 67, 0.3);
   --separator: rgba(60, 60, 67, 0.22);
 
@@ -46,12 +46,16 @@
   /* Читалка (етап 1 — у кольорах теми застосунку; теми читання — етап 2) */
   --reader-bg: #ffffff;
   --reader-text: #1c1c1e;
-  --reader-meta: rgba(60, 60, 67, 0.42);
+  --reader-meta: rgba(60, 60, 67, 0.5);
 
   --radius-card: 12px;
   --radius-cover: 5px;
   --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Пружина для появи аркушів і меню (нижче — справжня, якщо браузер підтримує linear()) */
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  /* Швидке зникнення — без перельоту */
+  --ease-exit: cubic-bezier(0.4, 0, 0.9, 0.55);
 
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -65,7 +69,7 @@
   color-scheme: dark;
 
   --accent: #ff8a3d;
-  --accent-contrast: #ffffff;
+  --accent-contrast: #1f0c00;
   --accent-soft: rgba(255, 138, 61, 0.16);
 
   --bg: #000000;
@@ -95,6 +99,29 @@
   --reader-bg: #1a1a1c;
   --reader-text: #d4d4d8;
   --reader-meta: rgba(235, 235, 245, 0.32);
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring: linear(
+      0,
+      0.013 0.6%,
+      0.05 1.2%,
+      0.2 2.7%,
+      0.43 4.9%,
+      0.68 7.8%,
+      0.85 10.9%,
+      0.95 14.5%,
+      1.005 18.5%,
+      1.025 23%,
+      1.028 27%,
+      1.02 33%,
+      1.008 42%,
+      1 55%,
+      0.999 70%,
+      1
+    );
+  }
 }
 
 /* Плавна зміна кольорів під час перемикання теми (клас ставить theme.ts на ~0,45 с) */

@@ -4,7 +4,7 @@
  * Для прочитаних — дата завершення; якщо є — мої виділення й нотатки.
  */
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useUI, type CardTarget } from '../app/ui'
 import { BookCover } from '../components/BookCover'
 import { Sheet } from '../components/Sheet'
@@ -137,12 +137,12 @@ export function BookCardSheet() {
               {highlights
                 .sort((a, b) => a.chapter - b.chapter || a.start.block - b.start.block || a.start.offset - b.start.offset)
                 .map((h) => (
-                  <blockquote
-                    key={h.id}
-                    className="bcard__quote"
-                    style={{ borderColor: HIGHLIGHT_COLORS.find((c) => c.id === h.color)?.swatch }}
-                  >
-                    <p>{h.text}</p>
+                  <blockquote key={h.id} className="bcard__quote">
+                    <p>
+                      <mark className="hl-mark" style={{ '--hl': HIGHLIGHT_COLORS.find((c) => c.id === h.color)?.swatch } as CSSProperties}>
+                        {h.text}
+                      </mark>
+                    </p>
                     {h.note && <footer>{h.note}</footer>}
                   </blockquote>
                 ))}

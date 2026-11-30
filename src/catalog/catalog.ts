@@ -67,6 +67,7 @@ export const useCatalog = create<CatalogState>()((set, get) => ({
   async init() {
     if (initialized) return
     initialized = true
+    window.addEventListener('online', () => void get().refresh())
     const cached = (await db.kv.get(CACHE_KEY))?.value as { books: CatalogBook[]; fetchedAt: number } | undefined
     if (cached?.books) set({ books: sortBooks(cached.books), fetchedAt: cached.fetchedAt, status: 'ready' })
     if (navigator.onLine !== false) await get().refresh()

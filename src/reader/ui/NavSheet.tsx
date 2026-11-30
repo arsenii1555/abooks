@@ -1,8 +1,8 @@
 /**
  * Аркуш навігації: «Зміст», «Закладки», «Нотатки» (виділення з нотатками + експорт).
  */
-import { Copy, Share, Trash2 } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { Copy, Ellipsis, Share, Trash2 } from 'lucide-react'
+import { useMemo, useState, type CSSProperties } from 'react'
 import { toast } from '../../app/ui'
 import { SegmentedControl } from '../../components/SegmentedControl'
 import { Sheet } from '../../components/Sheet'
@@ -155,14 +155,17 @@ export function NavSheet(props: Props) {
               <ul className="nav__list">
                 {sortedNotes.map((h) => (
                   <li key={h.id} className="nav__item">
-                    <span className="nav__swatch" style={{ background: HIGHLIGHT_COLORS.find((c) => c.id === h.color)?.swatch }} />
                     <button className="nav__main" onClick={() => onGo({ chapter: h.chapter, ...h.start })}>
                       <span className="nav__title">{content.chapterTitles[h.chapter]}</span>
-                      <span className="nav__quote">{h.text}</span>
+                      <span className="nav__quote">
+                        <mark className="hl-mark" style={{ '--hl': HIGHLIGHT_COLORS.find((c) => c.id === h.color)?.swatch } as CSSProperties}>
+                          {h.text}
+                        </mark>
+                      </span>
                       {h.note && <span className="nav__note">{h.note}</span>}
                     </button>
-                    <button className="nav__icon" aria-label="Змінити" onClick={() => onOpenHighlight(h)}>
-                      <span style={{ fontSize: 18 }}>⋯</span>
+                    <button className="nav__icon" aria-label="Змінити нотатку" onClick={() => onOpenHighlight(h)}>
+                      <Ellipsis size={20} />
                     </button>
                   </li>
                 ))}

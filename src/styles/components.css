@@ -247,7 +247,7 @@
   inset: 0;
   background: var(--backdrop);
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.3s ease;
 }
 
 .sheet-root.is-shown .sheet-backdrop {
@@ -268,13 +268,15 @@
   border-radius: 14px 14px 0 0;
   box-shadow: var(--sheet-shadow);
   transform: translateY(105%);
-  /* «Пружна» крива iOS */
-  transition: transform 0.5s var(--ease-ios);
+  /* Зникнення — швидке, без перельоту */
+  transition: transform 0.32s var(--ease-exit);
   will-change: transform;
 }
 
 .sheet-root.is-shown .sheet {
   transform: translateY(0);
+  /* Поява — пружна, як в iOS */
+  transition: transform 0.6s var(--ease-spring);
 }
 
 .sheet__drag {
@@ -385,8 +387,12 @@
 
 .ctx-preview {
   position: fixed;
-  transition: transform 0.35s var(--ease-ios);
+  transition: transform 0.2s var(--ease-exit);
   pointer-events: none;
+}
+
+.ctx-root.is-shown .ctx-preview {
+  transition: transform 0.5s var(--ease-spring);
 }
 
 .ctx-root.is-shown .ctx-preview {
@@ -411,8 +417,14 @@
   transform: scale(0.6);
   opacity: 0;
   transition:
-    transform 0.35s var(--ease-ios),
-    opacity 0.2s ease;
+    transform 0.2s var(--ease-exit),
+    opacity 0.15s ease;
+}
+
+.ctx-root.is-shown .ctx-menu {
+  transition:
+    transform 0.5s var(--ease-spring),
+    opacity 0.18s ease;
 }
 
 .ctx-menu--above {
@@ -616,4 +628,14 @@
 .pill--danger {
   background: var(--danger);
   color: #fff;
+}
+
+/* Цитата з виділення — підсвічена кольором виділення, як маркером у книжці */
+.hl-mark {
+  color: inherit;
+  background: color-mix(in srgb, var(--hl, #ffd23f) 42%, transparent);
+  border-radius: 3px;
+  padding: 0 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }

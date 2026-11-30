@@ -455,3 +455,14 @@
 .row__icon--catalog {
   background: #5e5ce6;
 }
+
+/* Сотні книжок гортаються плавно: невидимі клітинки браузер не малює */
+.grid__item {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 210px;
+}
+
+.list__item {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 106px;
+}

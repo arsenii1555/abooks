@@ -65,7 +65,8 @@ export default defineConfig({
         // pdf.js (для PDF) — великий файл; дозволяємо його кешувати для роботи офлайн
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         // Папку каталогу (етап 3) не кладемо в precache — книжки завантажуються окремо.
-        globIgnores: ['catalog/**'],
+        // Заставки iOS забирає сам iPhone при встановленні — у кеш застосунку їх не кладемо
+        globIgnores: ['catalog/**', 'splash/**'],
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
