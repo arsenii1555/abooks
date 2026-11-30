@@ -8,10 +8,10 @@
   --font-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif;
   --font-serif: 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif;
 
-  /* Один стриманий акцентний колір — теплий помаранчевий */
-  --accent: #c9500b;
+  /* Один стриманий акцентний колір — глибокий глиняно-помаранчевий, як на іконці */
+  --accent: #ad4e26;
   --accent-contrast: #ffffff;
-  --accent-soft: rgba(201, 80, 11, 0.12);
+  --accent-soft: rgba(173, 78, 38, 0.12);
 
   /* Фони (як системні групові фони iOS) */
   --bg: #ffffff;
@@ -68,9 +68,9 @@
 [data-theme='dark'] {
   color-scheme: dark;
 
-  --accent: #ff8a3d;
+  --accent: #dc7240;
   --accent-contrast: #1f0c00;
-  --accent-soft: rgba(255, 138, 61, 0.16);
+  --accent-soft: rgba(220, 114, 64, 0.16);
 
   --bg: #000000;
   --bg-card: #1c1c1e;
