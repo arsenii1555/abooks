@@ -8,7 +8,7 @@
   --font-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif;
   --font-serif: 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif;
 
-  /* Один стриманий акцентний колір — глибокий глиняно-помаранчевий, як на іконці */
+  /* Один стриманий акцентний колір — глибший відтінок помаранчевого з іконки (для контрасту тексту) */
   --accent: #ad4e26;
   --accent-contrast: #ffffff;
   --accent-soft: rgba(173, 78, 38, 0.12);
