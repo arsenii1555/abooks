@@ -9,13 +9,17 @@ interface SheetProps {
   children: ReactNode
   /** Показувати кнопку «×» у заголовку */
   closeButton?: boolean
+  /** Затемнювати фон (для «Аа» — ні, щоб бачити зміни на сторінці) */
+  dim?: boolean
+  /** Додатковий клас панелі (напр. щоб зробити аркуш нижчим) */
+  className?: string
 }
 
 /**
  * Нижній аркуш (bottom sheet) як в iOS: виїжджає знизу, має «ручку»,
  * його можна стягнути пальцем вниз або закрити тапом по затемненню.
  */
-export function Sheet({ open, onClose, title, children, closeButton = true }: SheetProps) {
+export function Sheet({ open, onClose, title, children, closeButton = true, dim = true, className = '' }: SheetProps) {
   const [mounted, setMounted] = useState(open)
   const [shown, setShown] = useState(false)
   const panel = useRef<HTMLDivElement>(null)
@@ -77,9 +81,9 @@ export function Sheet({ open, onClose, title, children, closeButton = true }: Sh
   if (!mounted) return null
 
   return createPortal(
-    <div className={`sheet-root${shown ? ' is-shown' : ''}`}>
+    <div className={`sheet-root${shown ? ' is-shown' : ''}${dim ? '' : ' sheet-root--clear'}`}>
       <div className="sheet-backdrop" onClick={onClose} />
-      <div ref={panel} className="sheet" role="dialog" aria-modal="true" aria-label={title}>
+      <div ref={panel} className={`sheet ${className}`} role="dialog" aria-modal="true" aria-label={title}>
         <div
           className="sheet__drag"
           onPointerDown={onPointerDown}

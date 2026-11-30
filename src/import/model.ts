@@ -36,6 +36,8 @@ export interface ParsedBook {
   toc: TocEntry[]
   images: Map<string, Blob>
   totalChars: number
+  /** Лише для PDF-сканів */
+  scanPages?: number
 }
 
 /** Помилка з повідомленням, яке можна показати користувачу */
@@ -45,3 +47,4 @@ export class ImportError extends Error {
     this.name = 'ImportError'
   }
 }
+

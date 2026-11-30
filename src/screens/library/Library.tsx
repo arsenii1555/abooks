@@ -32,11 +32,10 @@ function AddBookSheet({ open, onClose, onPickFile }: { open: boolean; onClose: (
           </span>
           <span className="row__main">
             <span className="row__line">Свій файл</span>
-            <span className="row__sub">EPUB або TXT — з «Файлів», iCloud чи комп'ютера</span>
+            <span className="row__sub">EPUB, FB2, DOCX, PDF, TXT, HTML — з «Файлів», iCloud чи комп'ютера</span>
           </span>
         </button>
       </div>
-      <p className="group-footer">FB2, HTML, DOCX і PDF з'являться в наступному оновленні.</p>
     </Sheet>
   )
 }
@@ -46,7 +45,7 @@ function EmptyLibrary({ onAdd }: { onAdd: () => void }) {
     <div className="empty empty--library">
       <BookOpen className="empty__icon" size={64} strokeWidth={1.1} />
       <div className="empty__title">Бібліотека порожня</div>
-      <div className="empty__text">Додайте книжку з телефона — EPUB або TXT. Згодом тут з'явиться й Каталог ABooks.</div>
+      <div className="empty__text">Додайте книжку з телефона — EPUB, FB2, DOCX, PDF або TXT. Згодом тут з'явиться й Каталог ABooks.</div>
       <button className="pill" onClick={onAdd}>
         <Plus size={20} /> Додати книжку
       </button>
@@ -96,7 +95,7 @@ export function Library({ active }: { active: boolean }) {
     }
   }, [books])
 
-  const handlers = { onOpen: (b: Book) => openReader(b.id), onMenu: actions.open }
+  const handlers = { onOpen: (b: Book, el?: HTMLElement) => openReader(b.id, el), onMenu: actions.open }
 
   return (
     <Screen

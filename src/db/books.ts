@@ -43,6 +43,7 @@ export async function addParsedBook(parsed: ParsedBook, opts: AddOptions): Promi
     coverColor,
     totalChars: parsed.totalChars,
     chapterCount: parsed.chapters.length,
+    scanPages: parsed.scanPages,
     status: 'new',
     progress: 0,
     addedAt: Date.now(),

@@ -54,3 +54,14 @@ export function useApplyTheme() {
     applyTheme(theme, true)
   }, [theme])
 }
+
+/** Колір статус-бару під час читання (під колір сторінки) */
+export function setThemeColor(color: string) {
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', color))
+}
+
+/** Повернути колір статус-бару теми застосунку */
+export function restoreThemeColor() {
+  const theme = (document.documentElement.dataset.theme as Theme) || 'light'
+  setThemeColor(THEME_COLORS[theme])
+}

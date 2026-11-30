@@ -12,6 +12,51 @@ export type ThemePref = 'system' | 'light' | 'dark'
 export type LibrarySort = 'recent' | 'title' | 'author' | 'added'
 export type LibraryView = 'grid' | 'list'
 
+export type ReadingThemeId = 'light' | 'paper' | 'sepia' | 'calm' | 'night' | 'black'
+export type ReaderFont = 'literata' | 'pt-serif' | 'source-serif' | 'system'
+export type PageMode = 'curl' | 'slide' | 'scroll'
+export type Margins = 'narrow' | 'normal' | 'wide'
+
+/** Налаштування читалки («Аа») */
+export interface ReaderPrefs {
+  /** Розмір шрифту, px */
+  fontSize: number
+  font: ReaderFont
+  /** Тема читання, коли «Підлаштовувати під тему застосунку» вимкнено */
+  theme: ReadingThemeId
+  /** Підлаштовувати тему читання під світлу/темну тему застосунку */
+  matchApp: boolean
+  /** Тема для світлого режиму застосунку (коли matchApp) */
+  lightTheme: ReadingThemeId
+  /** Тема для темного режиму застосунку (коли matchApp) */
+  darkTheme: 'night' | 'black'
+  /** Міжрядковий інтервал */
+  lineHeight: number
+  margins: Margins
+  /** Вирівнювання по ширині (інакше — по лівому краю) */
+  justify: boolean
+  pageMode: PageMode
+  /** Додаткове затемнення поверх системної яскравості: 0.35…1 */
+  brightness: number
+  /** Моя швидкість читання (символів за хвилину) — для «N хв до кінця розділу» */
+  charsPerMinute: number
+}
+
+export const DEFAULT_READER: ReaderPrefs = {
+  fontSize: 19,
+  font: 'literata',
+  theme: 'light',
+  matchApp: true,
+  lightTheme: 'light',
+  darkTheme: 'night',
+  lineHeight: 1.55,
+  margins: 'normal',
+  justify: true,
+  pageMode: 'curl',
+  brightness: 1,
+  charsPerMinute: 1000,
+}
+
 export interface SettingsValues {
   theme: ThemePref
   libraryView: LibraryView
@@ -19,10 +64,12 @@ export interface SettingsValues {
   /** 'all' або код мови */
   libraryLang: string
   installHintDismissed: boolean
+  reader: ReaderPrefs
 }
 
 interface SettingsState extends SettingsValues {
   set: (patch: Partial<SettingsValues>) => void
+  setReader: (patch: Partial<ReaderPrefs>) => void
 }
 
 /** Цей ключ читає й скрипт у index.html (щоб застосувати тему до відображення) */
@@ -36,8 +83,18 @@ export const useSettings = create<SettingsState>()(
       librarySort: 'recent',
       libraryLang: 'all',
       installHintDismissed: false,
+      reader: DEFAULT_READER,
       set: (patch) => set(patch),
+      setReader: (patch) => set((s) => ({ reader: { ...s.reader, ...patch } })),
     }),
-    { name: SETTINGS_KEY, version: 1 },
+    {
+      name: SETTINGS_KEY,
+      version: 1,
+      // Нові поля налаштувань читалки отримують значення за замовчуванням
+      merge: (persisted, current) => {
+        const p = (persisted ?? {}) as Partial<SettingsValues>
+        return { ...current, ...p, reader: { ...DEFAULT_READER, ...(p.reader ?? {}) } }
+      },
+    },
   ),
 )

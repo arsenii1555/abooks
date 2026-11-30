@@ -42,7 +42,7 @@ export function BookCover({ book, className = '', style }: Props) {
   const url = coverUrl(book as Book)
   if (url) {
     return (
-      <div className={`cover ${className}`} style={style}>
+      <div className={`cover ${className}`} style={style} data-book-id={book.id}>
         <img src={url} alt="" draggable={false} decoding="async" />
       </div>
     )
@@ -51,6 +51,7 @@ export function BookCover({ book, className = '', style }: Props) {
   return (
     <div
       className={`cover cover--generated ${className}`}
+      data-book-id={book.id}
       style={{ ...style, background: `linear-gradient(160deg, ${to}, ${from})`, color: ink }}
       aria-hidden
     >

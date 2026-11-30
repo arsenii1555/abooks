@@ -31,6 +31,8 @@ export interface Book {
   /** Кількість символів тексту — основа для відсотків і «сторінок» */
   totalChars: number
   chapterCount: number
+  /** Для PDF-сканів без тексту: кількість сторінок (книжка відкривається в режимі перегляду сторінок) */
+  scanPages?: number
   status: BookStatus
   /** Прогрес 0..1 (кеш для списків; точна позиція — у `positions`) */
   progress: number

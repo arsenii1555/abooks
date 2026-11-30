@@ -11,7 +11,8 @@ import { percent } from '../../lib/format'
 import { langShort } from '../../lib/language'
 
 export interface ItemHandlers {
-  onOpen: (book: Book) => void
+  /** Відкрити книжку; el — обкладинка, з якої «виросте» сторінка */
+  onOpen: (book: Book, el?: HTMLElement) => void
   /** Відкрити меню дій; el — елемент обкладинки (для анімації) */
   onMenu: (book: Book, el: HTMLElement) => void
 }
@@ -39,7 +40,7 @@ export function NowReading({ book, onOpen, onMenu }: { book: Book } & ItemHandle
     <section className="now" style={{ '--tint': book.coverColor ?? 'var(--accent)' } as CSSProperties}>
       <div className="now__label">Читаю зараз</div>
       <div className="now__row">
-        <button className="now__cover no-callout" onClick={() => onOpen(book)} aria-label={`Продовжити «${book.title}»`} {...press}>
+        <button className="now__cover no-callout" onClick={(e) => onOpen(book, coverOf(e.currentTarget))} aria-label={`Продовжити «${book.title}»`} {...press}>
           <BookCover book={book} />
         </button>
         <div className="now__info">
@@ -49,7 +50,7 @@ export function NowReading({ book, onOpen, onMenu }: { book: Book } & ItemHandle
             <ProgressBar value={book.progress} />
             <span>{percent(book.progress)}</span>
           </div>
-          <button className="pill pill--small" onClick={() => onOpen(book)}>
+          <button className="pill pill--small" onClick={(e) => onOpen(book, coverOf(e.currentTarget.closest('.now') as HTMLElement))}>
             Продовжити
           </button>
         </div>
@@ -63,7 +64,7 @@ export function NowReading({ book, onOpen, onMenu }: { book: Book } & ItemHandle
 function ShelfItem({ book, onOpen, onMenu }: { book: Book } & ItemHandlers) {
   const press = useLongPress((el) => onMenu(book, coverOf(el)))
   return (
-    <button className="shelf__item no-callout" onClick={() => onOpen(book)} aria-label={`${book.title}, ${book.author}`} {...press}>
+    <button className="shelf__item no-callout" onClick={(e) => onOpen(book, coverOf(e.currentTarget))} aria-label={`${book.title}, ${book.author}`} {...press}>
       <BookCover book={book} />
       <div className="shelf__meta">
         {book.status === 'reading' ? <ProgressBar value={book.progress} /> : <StatusText book={book} />}
@@ -92,7 +93,7 @@ export function GridItem({ book, onOpen, onMenu }: { book: Book } & ItemHandlers
   const press = useLongPress((el) => onMenu(book, coverOf(el)))
   return (
     <div className="grid__item">
-      <button className="grid__cover no-callout" onClick={() => onOpen(book)} aria-label={`${book.title}, ${book.author}`} {...press}>
+      <button className="grid__cover no-callout" onClick={(e) => onOpen(book, coverOf(e.currentTarget))} aria-label={`${book.title}, ${book.author}`} {...press}>
         <BookCover book={book} />
         <span className="cover-lang">{langShort(book.language)}</span>
       </button>
@@ -117,7 +118,7 @@ export function ListItem({ book, onOpen, onMenu }: { book: Book } & ItemHandlers
   const press = useLongPress((el) => onMenu(book, coverOf(el)))
   return (
     <div className="list__item">
-      <button className="list__main no-callout" onClick={() => onOpen(book)} {...press}>
+      <button className="list__main no-callout" onClick={(e) => onOpen(book, coverOf(e.currentTarget))} {...press}>
         <BookCover book={book} className="list__cover" />
         <span className="list__text">
           <span className="list__title">{book.title}</span>

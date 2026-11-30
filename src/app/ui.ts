@@ -19,7 +19,9 @@ interface UIState {
   setTab: (tab: Tab) => void
 
   readerBookId: string | null
-  openReader: (bookId: string) => void
+  /** Обкладинка, з якої відкрили книжку (для анімації відкриття/закриття) */
+  readerOrigin: HTMLElement | null
+  openReader: (bookId: string, origin?: HTMLElement | null) => void
   closeReader: () => void
 
   installHintOpen: boolean
@@ -39,8 +41,9 @@ export const useUI = create<UIState>()((set, get) => ({
   },
 
   readerBookId: null,
-  openReader: (bookId) => set({ readerBookId: bookId }),
-  closeReader: () => set({ readerBookId: null }),
+  readerOrigin: null,
+  openReader: (bookId, origin = null) => set({ readerBookId: bookId, readerOrigin: origin }),
+  closeReader: () => set({ readerBookId: null, readerOrigin: null }),
 
   installHintOpen: false,
   setInstallHintOpen: (open) => set({ installHintOpen: open }),

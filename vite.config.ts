@@ -9,6 +9,8 @@ const base = process.env.BASE_PATH ?? '/'
 
 export default defineConfig({
   base,
+  // pdf.js — великий, але завантажується лише для PDF, тож попередження про розмір не потрібне
+  build: { chunkSizeWarningLimit: 800 },
   define: {
     // Версія застосунку з package.json — показуємо її в «Профілі».
     __APP_VERSION__: JSON.stringify(process.env.npm_package_version ?? '0.0.0'),
@@ -42,7 +44,9 @@ export default defineConfig({
       },
       workbox: {
         // Усе, що потрібно для запуску без інтернету, кешується при встановленні.
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2,webmanifest}'],
+        globPatterns: ['**/*.{js,mjs,css,html,svg,png,ico,woff2,webmanifest}'],
+        // pdf.js (для PDF) — великий файл; дозволяємо його кешувати для роботи офлайн
+        maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         // Папку каталогу (етап 3) не кладемо в precache — книжки завантажуються окремо.
         globIgnores: ['catalog/**'],
         cleanupOutdatedCaches: true,

@@ -89,3 +89,48 @@ export function assembleChapters(sections: Section[], rawToc: RawTocEntry[], boo
     totalChars: chapters.reduce((a, c) => a + c.chars, 0),
   }
 }
+
+/**
+ * Ділить одну велику секцію (напр. з DOCX чи HTML) на розділи за заголовками
+ * верхнього рівня і будує з них зміст.
+ */
+export function splitByHeadings(section: Section): { sections: Section[]; toc: RawTocEntry[] } {
+  const levelOf = (html: string) => (/^<h1/.test(html) ? 1 : /^<h2/.test(html) ? 2 : /^<h3/.test(html) ? 3 : 0)
+  const present = new Set(section.blocks.map(levelOf).filter(Boolean))
+  if (!present.size) return { sections: [section], toc: [] }
+  const top = Math.min(...present)
+  const sections: Section[] = []
+  const toc: RawTocEntry[] = []
+  let cur: Section = { blocks: [], chars: [], anchors: new Map() }
+  let offset = 0
+  const blockToSection: { s: number; b: number }[] = []
+
+  section.blocks.forEach((html, i) => {
+    const level = levelOf(html)
+    if (level === top && cur.blocks.length) {
+      sections.push(cur)
+      cur = { blocks: [], chars: [], anchors: new Map() }
+      offset = i
+    }
+    if (level && level <= top + 1) {
+      const title = html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim()
+      if (title) {
+        const anchor = `__h${i}`
+        cur.anchors.set(anchor, i - offset)
+        toc.push({ title: title.slice(0, 200), level: level - top, section: sections.length, anchor })
+      }
+      if (level === top && !cur.title) cur.title = title
+    }
+    blockToSection[i] = { s: sections.length, b: cur.blocks.length }
+    cur.blocks.push(html)
+    cur.chars.push(section.chars[i])
+  })
+  if (cur.blocks.length) sections.push(cur)
+
+  // Переносимо «якорі» вихідної секції (id елементів) у нові секції
+  for (const [id, bi] of section.anchors) {
+    const m = blockToSection[bi]
+    if (m) sections[m.s].anchors.set(id, m.b)
+  }
+  return { sections, toc }
+}
