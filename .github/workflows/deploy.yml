@@ -1,0 +1,55 @@
+# Автоматична публікація ABooks на GitHub Pages після кожного push у гілку main.
+# Що відбувається: GitHub бере код → встановлює залежності → перевіряє й збирає застосунок →
+# викладає папку dist на https://<користувач>.github.io/<репозиторій>/
+# (На етапі 3 сюди додамо перевірку catalog.json перед збіркою.)
+
+name: Публікація на GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # кнопка «Run workflow» для ручного запуску
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Якщо швидко зробити кілька push — публікується лише останній
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Встановити залежності
+        run: npm ci
+
+      - name: Зібрати застосунок
+        run: npm run build
+        env:
+          # Сайт живе в підпапці з назвою репозиторію
+          BASE_PATH: /${{ github.event.repository.name }}/
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

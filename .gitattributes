@@ -1,0 +1,5 @@
+# Однакові закінчення рядків (LF) на Windows і на GitHub
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.epub binary

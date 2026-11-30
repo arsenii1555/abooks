@@ -1,0 +1,619 @@
+/* ================= Екрани вкладок ================= */
+
+.tabs {
+  position: absolute;
+  inset: 0;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  background: var(--bg);
+  padding-bottom: calc(var(--tabbar-h) + 24px);
+  /* Короткий м'який перехід між вкладками */
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.995);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0s linear 0.2s;
+}
+
+.screen.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease,
+    visibility 0s;
+}
+
+/* Верхня панель: прозора, доки великий заголовок видно; потім — напівпрозора з розмиттям */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: var(--navbar-h);
+  padding: var(--safe-top) calc(8px + var(--safe-right)) 0 calc(8px + var(--safe-left));
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  background: transparent;
+  border-bottom: 0.5px solid transparent;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.navbar.is-collapsed {
+  background: var(--bar-bg);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom-color: var(--separator);
+}
+
+.navbar__title {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: 44px;
+  line-height: 44px;
+  transform: translateX(-50%);
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 17px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.navbar.is-collapsed .navbar__title {
+  opacity: 1;
+}
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.large-title {
+  margin: -6px 0 0;
+  padding: 0 calc(16px + var(--safe-right)) 8px calc(16px + var(--safe-left));
+  font-size: 34px;
+  line-height: 41px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transform-origin: left center;
+  transform: scale(var(--lt-scale, 1));
+  opacity: calc(1 - var(--lt-hide, 0));
+}
+
+.screen__body {
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+
+/* ================= Панель вкладок ================= */
+
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  height: var(--tabbar-h);
+  padding: 0 var(--safe-right) var(--safe-bottom) var(--safe-left);
+  display: flex;
+  background: var(--bar-bg);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-top: 0.5px solid var(--separator);
+}
+
+.tabbar__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding-top: 2px;
+  color: var(--label-2);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: color 0.2s ease;
+}
+
+.tabbar__item.is-active {
+  color: var(--accent);
+}
+
+.tabbar__item svg {
+  transition: transform 0.25s var(--ease-ios);
+}
+
+.tabbar__item:active svg {
+  transform: scale(0.88);
+}
+
+/* ================= Обкладинки ================= */
+
+.cover {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--radius-cover);
+  overflow: hidden;
+  background: var(--fill);
+  box-shadow: var(--cover-shadow);
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Легкий «корінець» зліва — як у справжньої книжки */
+.cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.14), rgba(255, 255, 255, 0.12) 3%, transparent 7%);
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+
+.cover--generated {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  padding: 14% 11% 10%;
+  text-align: center;
+  font-family: var(--font-serif);
+}
+
+.cover__rule {
+  width: 30%;
+  margin: 0 auto 12%;
+  border-top: 1.5px solid;
+  opacity: 0.7;
+}
+
+.cover__title {
+  font-size: 12.5cqw;
+  font-weight: 600;
+  line-height: 1.12;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.cover__author {
+  margin-top: auto;
+  font-size: 8cqw;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.8;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* ================= Прогрес ================= */
+
+.progress {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--fill-2);
+  overflow: hidden;
+}
+
+.progress__fill {
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transition: transform 0.4s var(--ease-out);
+}
+
+/* ================= Нижні аркуші ================= */
+
+.sheet-root {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+
+.sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--backdrop);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.sheet-root.is-shown .sheet-backdrop {
+  opacity: 1;
+}
+
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: calc(100% - var(--safe-top) - 24px);
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-elevated);
+  border-radius: 14px 14px 0 0;
+  box-shadow: var(--sheet-shadow);
+  transform: translateY(105%);
+  /* «Пружна» крива iOS */
+  transition: transform 0.5s var(--ease-ios);
+  will-change: transform;
+}
+
+.sheet-root.is-shown .sheet {
+  transform: translateY(0);
+}
+
+.sheet__drag {
+  flex: none;
+  touch-action: none;
+  cursor: grab;
+}
+
+.sheet__grabber {
+  width: 36px;
+  height: 5px;
+  margin: 6px auto 0;
+  border-radius: 3px;
+  background: var(--fill-2);
+}
+
+.sheet__header {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px 10px 20px;
+}
+
+.sheet__title {
+  flex: 1;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.sheet__close {
+  width: 30px;
+  height: 30px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--fill);
+  color: var(--label-2);
+}
+
+.sheet__body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 0 calc(20px + var(--safe-bottom));
+}
+
+.sheet__body .group {
+  background: var(--bg-elevated-2);
+}
+
+/* ================= Сегментований перемикач ================= */
+
+.segmented {
+  position: relative;
+  display: flex;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--fill);
+}
+
+.segmented__thumb {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  width: calc((100% - 4px) / var(--n));
+  border-radius: 7px;
+  background: var(--seg-thumb);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 1px 1px rgba(0, 0, 0, 0.04);
+  transition: transform 0.3s var(--ease-ios);
+}
+
+.segmented__item {
+  position: relative;
+  flex: 1;
+  min-height: 32px;
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.segmented__item.is-active {
+  font-weight: 600;
+}
+
+/* ================= Контекстне меню ================= */
+
+.ctx-root {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+}
+
+.ctx-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--backdrop);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.ctx-root.is-shown .ctx-backdrop {
+  opacity: 1;
+}
+
+.ctx-preview {
+  position: fixed;
+  transition: transform 0.35s var(--ease-ios);
+  pointer-events: none;
+}
+
+.ctx-root.is-shown .ctx-preview {
+  transform: scale(1.06);
+}
+
+.ctx-preview .cover {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.ctx-menu {
+  position: fixed;
+  border-radius: 13px;
+  overflow: hidden;
+  background: var(--menu-bg);
+  -webkit-backdrop-filter: saturate(180%) blur(30px);
+  backdrop-filter: saturate(180%) blur(30px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  transform-origin: top left;
+  transform: scale(0.6);
+  opacity: 0;
+  transition:
+    transform 0.35s var(--ease-ios),
+    opacity 0.2s ease;
+}
+
+.ctx-menu--above {
+  transform-origin: bottom left;
+}
+
+.ctx-root.is-shown .ctx-menu {
+  transform: none;
+  opacity: 1;
+}
+
+.ctx-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  font-size: 17px;
+  text-align: left;
+}
+
+.ctx-item + .ctx-item {
+  border-top: 0.5px solid var(--separator);
+}
+
+.ctx-item.is-group {
+  margin-top: 8px;
+}
+
+.ctx-item.is-group::before {
+  content: '';
+  position: absolute;
+  top: -8.5px;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: var(--separator);
+  opacity: 0.5;
+}
+
+.ctx-item:active {
+  background: var(--fill);
+}
+
+.ctx-item__label {
+  flex: 1;
+}
+
+.ctx-item__icon {
+  display: flex;
+  color: var(--label);
+}
+
+.ctx-item.is-destructive,
+.ctx-item.is-destructive .ctx-item__icon {
+  color: var(--danger);
+}
+
+/* ================= Сповіщення ================= */
+
+.toasts {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--tabbar-h) + 12px);
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  max-width: min(92vw, 420px);
+  padding: 11px 18px;
+  border-radius: 22px;
+  background: var(--toast-bg);
+  color: var(--toast-text);
+  font-size: 15px;
+  line-height: 1.3;
+  text-align: center;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  pointer-events: auto;
+  animation: toast-in 0.4s var(--ease-ios);
+}
+
+.toast--error {
+  background: var(--danger);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+}
+
+.update-banner {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  top: calc(var(--safe-top) + 8px);
+  z-index: 160;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 8px 8px 8px 16px;
+  border-radius: 16px;
+  background: var(--menu-bg);
+  -webkit-backdrop-filter: saturate(180%) blur(30px);
+  backdrop-filter: saturate(180%) blur(30px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.16);
+  font-size: 15px;
+  animation: toast-in 0.4s var(--ease-ios);
+}
+
+.update-banner span {
+  flex: 1;
+}
+
+/* ================= Підказка встановлення ================= */
+
+.install {
+  padding: 0 20px;
+}
+
+.install-art {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin: 4px auto 8px;
+}
+
+.install-art__bar {
+  fill: var(--bg-elevated-2);
+}
+
+.install-art__line {
+  fill: var(--fill-2);
+}
+
+.install-art__highlight {
+  fill: var(--accent-soft);
+}
+
+.install-art__accent {
+  stroke: var(--accent);
+  fill: none;
+}
+
+.install-art__accent-fill {
+  fill: var(--accent);
+  opacity: 0.75;
+}
+
+.install-art__arrow {
+  stroke: var(--label-3);
+}
+
+.install__steps {
+  margin: 8px 0 12px;
+  padding-left: 22px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.install__steps li + li {
+  margin-top: 6px;
+}
+
+.install__note {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-elevated-2);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--label-2);
+}
+
+/* ================= Вміст аркушів ================= */
+
+.sheet-text {
+  margin: 0 20px 16px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--label-2);
+}
+
+.sheet-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 16px 0;
+}
+
+.pill--danger {
+  background: var(--danger);
+  color: #fff;
+}

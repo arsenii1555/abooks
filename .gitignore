@@ -1,0 +1,8 @@
+node_modules
+dist
+dev-dist
+*.local
+.DS_Store
+Thumbs.db
+# тестові файли для локальної перевірки імпорту
+dev-fixtures

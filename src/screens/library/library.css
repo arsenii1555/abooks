@@ -1,0 +1,457 @@
+/* ================= Бібліотека ================= */
+
+.section-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.005em;
+}
+
+.importing {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 16px 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-card);
+  background: var(--bg-card);
+  font-size: 15px;
+  color: var(--label-2);
+}
+
+.spinner {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--fill-2);
+  border-top-color: var(--accent);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.empty--library {
+  padding-top: 12vh;
+}
+
+/* ---------- Читаю зараз ---------- */
+
+.now {
+  margin: 4px 16px 8px;
+  padding: 16px;
+  border-radius: 16px;
+  /* Фон ледь тонується кольором обкладинки */
+  background: color-mix(in srgb, var(--tint) 13%, var(--bg-card));
+}
+
+.now__label {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--label-2);
+  margin-bottom: 12px;
+}
+
+.now__row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+}
+
+.now__cover {
+  flex: none;
+  width: 118px;
+  transition: transform 0.2s var(--ease-out);
+}
+
+.now__cover:active,
+.shelf__item:active .cover,
+.grid__cover:active .cover {
+  transform: scale(0.97);
+}
+
+.now__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 2px;
+}
+
+.now__title {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.now__author {
+  font-size: 15px;
+  color: var(--label-2);
+}
+
+.now__progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 12px;
+  font-size: 13px;
+  color: var(--label-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.now__progress .progress {
+  flex: 1;
+}
+
+.now__info .pill {
+  align-self: flex-start;
+}
+
+/* ---------- Полиці (каруселі) ---------- */
+
+.shelf {
+  margin-top: 22px;
+}
+
+.shelf .section-title {
+  padding: 0 16px;
+  margin-bottom: 12px;
+}
+
+.shelf__scroller {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding: 0 16px;
+  padding: 4px 16px 16px;
+  scrollbar-width: none;
+}
+
+.shelf__scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.shelf__item {
+  flex: none;
+  width: 104px;
+  scroll-snap-align: start;
+  text-align: left;
+}
+
+.shelf__item .cover,
+.grid__cover .cover {
+  transition: transform 0.2s var(--ease-out);
+}
+
+.shelf__meta {
+  height: 18px;
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.shelf__meta .progress {
+  width: 100%;
+}
+
+/* ---------- Статус ---------- */
+
+.status {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--label-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.status--done {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--accent);
+}
+
+/* ---------- Усі книжки ---------- */
+
+.all {
+  margin-top: 18px;
+  padding: 0 16px;
+}
+
+.all__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.view-toggle {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--fill);
+}
+
+.view-toggle button {
+  width: 36px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  color: var(--label-2);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.view-toggle button.is-active {
+  background: var(--seg-thumb);
+  color: var(--label);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: var(--fill);
+  color: var(--label-2);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--label);
+  /* 17px — щоб iPhone не збільшував сторінку при фокусі */
+  font-size: 17px;
+}
+
+.search input::placeholder {
+  color: var(--label-2);
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 0 4px;
+  margin: 0 -16px;
+  padding-left: 16px;
+  padding-right: 16px;
+  scrollbar-width: none;
+}
+
+.filters::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 16px;
+  background: var(--fill);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.chip.is-active {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.chip--select select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  font-size: 16px;
+}
+
+.all__nothing {
+  text-align: center;
+  color: var(--label-2);
+  padding: 40px 0;
+}
+
+/* Сітка: 3 обкладинки в ряд на iPhone, більше на планшеті */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 22px 18px;
+  margin-top: 14px;
+  align-items: end;
+}
+
+.grid__item {
+  min-width: 0;
+}
+
+.grid__cover {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+/* Мова книжки — маленька плашка в куті обкладинки */
+.cover-lang {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.grid__progress {
+  margin-top: 8px;
+}
+
+.grid__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  min-height: 22px;
+}
+
+.grid__meta .status {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.more-btn {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-right: -6px;
+  border-radius: 15px;
+  color: var(--label-2);
+}
+
+.more-btn:active {
+  background: var(--fill);
+}
+
+/* Список */
+.list {
+  margin-top: 8px;
+}
+
+.list__item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 0.5px solid var(--separator);
+}
+
+.list__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  text-align: left;
+}
+
+.list__cover {
+  flex: none;
+  width: 54px;
+}
+
+.list__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.list__title {
+  font-size: 17px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list__author {
+  font-size: 15px;
+  color: var(--label-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.list__progress {
+  margin-top: 6px;
+  max-width: 180px;
+}
+
+/* Під час довгого натискання обкладинка трохи «притискається» */
+.is-pressing .cover {
+  transform: scale(0.96);
+  transition: transform 0.45s var(--ease-out);
+}
+
+/* ---------- Аркуші бібліотеки ---------- */
+
+.row__line {
+  display: block;
+}
+
+.row__main .row__sub {
+  display: block;
+}
+
+.row__icon--catalog {
+  background: #5e5ce6;
+}

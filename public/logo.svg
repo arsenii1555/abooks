@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Іконка ABooks: розгорнута книжка, покладена «будиночком», що утворює літеру A.
+       Фон на весь квадрат — iOS і Android самі заокруглюють кути. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFB15C"/>
+      <stop offset="1" stop-color="#EE5A12"/>
+    </linearGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#FFF1E4"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <!-- тінь під книжкою -->
+  <ellipse cx="256" cy="392" rx="150" ry="14" fill="#7A2A00" opacity=".18"/>
+  <!-- ліва і права обкладинки -->
+  <path d="M256 112 L132 382 Q128 392 140 392 L176 392 L256 190 Z" fill="url(#page)"/>
+  <path d="M256 112 L380 382 Q384 392 372 392 L336 392 L256 190 Z" fill="url(#page)"/>
+  <!-- сторінки всередині -->
+  <path d="M256 190 L196 392 M256 190 L316 392" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="9" stroke-linecap="round"/>
+  <!-- поперечка літери A — закладка -->
+  <rect x="194" y="300" width="124" height="26" rx="13" fill="#FFFFFF"/>
+</svg>
